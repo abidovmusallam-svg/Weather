@@ -1,0 +1,1052 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Izobar</title>
+  <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
+  <meta name="description" content="Bulutlar qatlami va izobarlar asosida shaharlar ob-havosi, haftalik prognoz va ogohlantirish obunasi.">
+  <meta name="theme-color" content="#0a0a14">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Izobar">
+  <meta property="og:locale" content="uz_UZ">
+  <meta property="og:title" content="Izobar">
+  <meta property="og:description" content="Bulutlar qatlami va izobarlar asosida shaharlar ob-havosi, haftalik prognoz va ogohlantirish obunasi.">
+  <meta property="og:url" content="https://USERNAME.github.io/REPO/">
+  <meta property="og:image" content="https://USERNAME.github.io/REPO/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Izobar ob-havo xaritasi va atmosfera tahlili">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Izobar">
+  <meta name="twitter:description" content="Bulutlar qatlami va izobarlar asosida shaharlar ob-havosi, haftalik prognoz va ogohlantirish obunasi.">
+  <meta name="twitter:image" content="https://USERNAME.github.io/REPO/og-image.png">
+  <link rel="icon" type="image/png" href="icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="locked">
+  <div id="loader" class="loader">
+    <div class="curtain left"></div>
+    <div class="curtain right"></div>
+    <div class="loader-box">
+      <div class="ring-wrap">
+        <div class="ring"></div>
+        <i class="fa-solid fa-cloud-sun loader-icon"></i>
+      </div>
+      <div class="loader-brand">Izobar</div>
+      <div class="percent"></div>
+      <div class="bar"><span id="barFill"></span></div>
+      <div class="loader-status"><i class="fa-solid fa-spinner fa-spin"></i><span>Yuklanmoqda...</span></div>
+    </div>
+    <button class="skip" onclick="finishLoading()">O'tkazib yuborish <i class="fa-solid fa-forward"></i></button>
+  </div>
+
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+  <div class="bg-orb orb-3"></div>
+  <div class="bg-grid"></div>
+
+  <div class="progress"><span id="progressFill"></span></div>
+
+  <header id="header" class="header">
+    <a href="#s01" class="logo">
+      <i class="fa-solid fa-cloud-sun"></i>
+      <span>Izobar</span>
+    </a>
+    <nav id="nav" class="nav">
+      <a href="#s01" onclick="toggleMenu('nav')">Asosiy</a>
+      <a href="#s02" onclick="toggleMenu('nav')">Shaharlar</a>
+      <a href="#s03" onclick="toggleMenu('nav')">Haftalik</a>
+      <a href="#s04" onclick="toggleMenu('nav')">Afzallik</a>
+      <a href="#s05" onclick="toggleMenu('nav')">Jarayon</a>
+      <a href="#s06" onclick="toggleMenu('nav')">Obuna</a>
+      <a href="#s07" onclick="toggleMenu('nav')">Fikrlar</a>
+      <a href="#s08" onclick="toggleMenu('nav')">Aloqa</a>
+    </nav>
+    <div class="header-actions">
+      <button type="button" class="saved-btn" onclick="toggleMenu('cart')">
+        <i class="fa-solid fa-bookmark"></i>
+        <span id="cartCount">0</span>
+      </button>
+      <button type="button" class="burger" onclick="toggleMenu('nav')">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+  </header>
+
+  <aside id="cart" class="drawer">
+    <div class="drawer-head">
+      <h2>Tanlangan shaharlar</h2>
+      <button type="button" class="close-btn" onclick="toggleMenu('cart')">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+    <p class="drawer-count">Tanlangan: <span id="cartSelected">0</span> ta</p>
+    <p class="drawer-text">Belgilangan shaharlar bo'yicha tezkor ob-havo hisobotini yuborish uchun so'rov qoldiring.</p>
+    <button type="button" class="btn btn-primary drawer-submit" onclick="sendRequest()">So'rov yuborish</button>
+  </aside>
+  <div id="overlay" class="overlay" onclick="toggleMenu('cart')"></div>
+
+  <main>
+    <section id="s01" class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <span class="pill">01 / Izobar</span>
+          <h1 class="hero-title">Osmondagi <span class="grad-word">har bir</span> <span class="outline-word">izobarni</span> o'qing</h1>
+          <p class="hero-desc">Bulutlar qatlami, bosim chiziqlari va atmosfera oqimlarini real vaqt kuzatuvi bilan birlashtirgan sinoptik muhit.</p>
+          <div class="hero-actions">
+            <a href="#s02" class="btn btn-primary">Shaharlar xaritasi</a>
+            <a href="#s06" class="btn btn-ghost">Ogohlantirish obunasi</a>
+          </div>
+          <div class="hero-metrics">
+            <div class="metric-item">
+              <strong class="num-tab">8 ta</strong>
+              <span>Shahar</span>
+            </div>
+            <div class="metric-item">
+              <strong class="num-tab">15 daq</strong>
+              <span>Yangilanish</span>
+            </div>
+            <div class="metric-item">
+              <strong class="num-tab">98%</strong>
+              <span>Aniqlik</span>
+            </div>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="hero-ring">
+            <div class="media-frame hero-frame">
+              <img src="imgs/hero.jpg" alt="rasm" onerror="this.remove()">
+            </div>
+          </div>
+          <div class="sticker sticker-1">
+            <i class="fa-solid fa-temperature-half"></i>
+            <span class="num-tab">+18°C</span>
+          </div>
+          <div class="sticker sticker-2">
+            <i class="fa-solid fa-wind"></i>
+            <span class="num-tab">14 km/s</span>
+          </div>
+          <div class="sticker sticker-3">
+            <i class="fa-solid fa-droplet"></i>
+            <span class="num-tab">54%</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="marquee-wrap">
+      <div class="marquee-track">
+        <div class="marquee-group">
+          <span class="marquee-item"><i class="fa-solid fa-sun"></i> Toshkent <strong class="num-tab">+18°</strong></span>
+          <span class="marquee-item"><i class="fa-solid fa-sun"></i> Samarqand <strong class="num-tab">+16°</strong></span>
+          <span class="marquee-item"><i class="fa-solid fa-sun"></i> Buxoro <strong class="num-tab">+19°</strong></span>
+          <span class="marquee-item"><i class="fa-solid fa-cloud"></i> Xiva <strong class="num-tab">+14°</strong></span>
+          <span class="marquee-item"><i class="fa-solid fa-cloud"></i> Namangan <strong class="num-tab">+13°</strong></span>
+          <span class="marquee-item"><i class="fa-solid fa-cloud-rain"></i> Farg'ona <strong class="num-tab">+11°</strong></span>
+          <span class="marquee-item"><i class="fa-solid fa-snowflake"></i> Nukus <strong class="num-tab">-2°</strong></span>
+          <span class="marquee-item"><i class="fa-solid fa-cloud-rain"></i> Termiz <strong class="num-tab">+15°</strong></span>
+        </div>
+        <div class="marquee-group">
+          <span class="marquee-item"><i class="fa-solid fa-sun"></i> Toshkent <strong class="num-tab">+18°</strong></span>
+          <span class="marquee-item"><i class="fa-solid fa-sun"></i> Samarqand <strong class="num-tab">+16°</strong></span>
+          <span class="marquee-item"><i class="fa-solid fa-sun"></i> Buxoro <strong class="num-tab">+19°</strong></span>
+          <span class="marquee-item"><i class="fa-solid fa-cloud"></i> Xiva <strong class="num-tab">+14°</strong></span>
+          <span class="marquee-item"><i class="fa-solid fa-cloud"></i> Namangan <strong class="num-tab">+13°</strong></span>
+          <span class="marquee-item"><i class="fa-solid fa-cloud-rain"></i> Farg'ona <strong class="num-tab">+11°</strong></span>
+          <span class="marquee-item"><i class="fa-solid fa-snowflake"></i> Nukus <strong class="num-tab">-2°</strong></span>
+          <span class="marquee-item"><i class="fa-solid fa-cloud-rain"></i> Termiz <strong class="num-tab">+15°</strong></span>
+        </div>
+      </div>
+    </div>
+
+    <section id="s02" class="section cities-section">
+      <div class="container">
+        <div class="section-head">
+          <span class="pill">02 / Shaharlar</span>
+          <h2 class="section-title">Hududiy <span class="grad-word">stansiyalar</span> va <span class="outline-word">harorat</span></h2>
+          <p class="section-desc">Asosiy shaharlar bo'yicha joriy atmosfera ko'rsatkichlari, shamol tezligi va bulut holati.</p>
+        </div>
+
+        <div class="filter-bar">
+          <button type="button" class="filter-btn" onclick="filterCity('all')">Hammasi</button>
+          <button type="button" class="filter-btn" onclick="filterCity('quyoshli')">Quyoshli</button>
+          <button type="button" class="filter-btn" onclick="filterCity('bulutli')">Bulutli</button>
+          <button type="button" class="filter-btn" onclick="filterCity('yomgir')">Yomg'ir</button>
+          <button type="button" class="filter-btn" onclick="filterCity('qor')">Qor</button>
+        </div>
+
+        <div class="cities-grid">
+          <article class="city-card glass-card" data-type="quyoshli">
+            <div class="media-frame city-frame">
+              <img src="imgs/shahar01.jpg" alt="rasm" loading="lazy" onerror="this.remove()">
+            </div>
+            <div class="city-body">
+              <div class="city-top">
+                <h3>Toshkent</h3>
+                <span class="temp-badge num-tab">+18°C</span>
+              </div>
+              <div class="city-cond"><i class="fa-solid fa-sun"></i><span>Quyoshli</span></div>
+              <div class="city-meta">
+                <span><i class="fa-solid fa-droplet"></i> <span class="num-tab">48%</span></span>
+                <span><i class="fa-solid fa-wind"></i> <span class="num-tab">12 km/s</span></span>
+              </div>
+              <div class="city-actions">
+                <a href="#oyna-1" class="btn btn-ghost btn-sm">Batafsil</a>
+                <button type="button" class="btn btn-primary btn-sm" data-name="Toshkent" onclick="addCity(this)">Tanlanganlarga qo'shish</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="city-card glass-card" data-type="quyoshli">
+            <div class="media-frame city-frame">
+              <img src="imgs/shahar02.jpg" alt="rasm" loading="lazy" onerror="this.remove()">
+            </div>
+            <div class="city-body">
+              <div class="city-top">
+                <h3>Samarqand</h3>
+                <span class="temp-badge num-tab">+16°C</span>
+              </div>
+              <div class="city-cond"><i class="fa-solid fa-sun"></i><span>Quyoshli</span></div>
+              <div class="city-meta">
+                <span><i class="fa-solid fa-droplet"></i> <span class="num-tab">42%</span></span>
+                <span><i class="fa-solid fa-wind"></i> <span class="num-tab">10 km/s</span></span>
+              </div>
+              <div class="city-actions">
+                <a href="#oyna-2" class="btn btn-ghost btn-sm">Batafsil</a>
+                <button type="button" class="btn btn-primary btn-sm" data-name="Samarqand" onclick="addCity(this)">Tanlanganlarga qo'shish</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="city-card glass-card" data-type="quyoshli">
+            <div class="media-frame city-frame">
+              <img src="imgs/shahar03.jpg" alt="rasm" loading="lazy" onerror="this.remove()">
+            </div>
+            <div class="city-body">
+              <div class="city-top">
+                <h3>Buxoro</h3>
+                <span class="temp-badge num-tab">+19°C</span>
+              </div>
+              <div class="city-cond"><i class="fa-solid fa-sun"></i><span>Quyoshli</span></div>
+              <div class="city-meta">
+                <span><i class="fa-solid fa-droplet"></i> <span class="num-tab">36%</span></span>
+                <span><i class="fa-solid fa-wind"></i> <span class="num-tab">15 km/s</span></span>
+              </div>
+              <div class="city-actions">
+                <a href="#oyna-3" class="btn btn-ghost btn-sm">Batafsil</a>
+                <button type="button" class="btn btn-primary btn-sm" data-name="Buxoro" onclick="addCity(this)">Tanlanganlarga qo'shish</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="city-card glass-card" data-type="bulutli">
+            <div class="media-frame city-frame">
+              <img src="imgs/shahar04.jpg" alt="rasm" loading="lazy" onerror="this.remove()">
+            </div>
+            <div class="city-body">
+              <div class="city-top">
+                <h3>Xiva</h3>
+                <span class="temp-badge num-tab">+14°C</span>
+              </div>
+              <div class="city-cond"><i class="fa-solid fa-cloud"></i><span>Bulutli</span></div>
+              <div class="city-meta">
+                <span><i class="fa-solid fa-droplet"></i> <span class="num-tab">55%</span></span>
+                <span><i class="fa-solid fa-wind"></i> <span class="num-tab">17 km/s</span></span>
+              </div>
+              <div class="city-actions">
+                <a href="#oyna-4" class="btn btn-ghost btn-sm">Batafsil</a>
+                <button type="button" class="btn btn-primary btn-sm" data-name="Xiva" onclick="addCity(this)">Tanlanganlarga qo'shish</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="city-card glass-card" data-type="bulutli">
+            <div class="media-frame city-frame">
+              <img src="imgs/shahar05.jpg" alt="rasm" loading="lazy" onerror="this.remove()">
+            </div>
+            <div class="city-body">
+              <div class="city-top">
+                <h3>Namangan</h3>
+                <span class="temp-badge num-tab">+13°C</span>
+              </div>
+              <div class="city-cond"><i class="fa-solid fa-cloud"></i><span>Bulutli</span></div>
+              <div class="city-meta">
+                <span><i class="fa-solid fa-droplet"></i> <span class="num-tab">61%</span></span>
+                <span><i class="fa-solid fa-wind"></i> <span class="num-tab">9 km/s</span></span>
+              </div>
+              <div class="city-actions">
+                <a href="#oyna-5" class="btn btn-ghost btn-sm">Batafsil</a>
+                <button type="button" class="btn btn-primary btn-sm" data-name="Namangan" onclick="addCity(this)">Tanlanganlarga qo'shish</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="city-card glass-card" data-type="yomgir">
+            <div class="media-frame city-frame">
+              <img src="imgs/shahar06.jpg" alt="rasm" loading="lazy" onerror="this.remove()">
+            </div>
+            <div class="city-body">
+              <div class="city-top">
+                <h3>Farg'ona</h3>
+                <span class="temp-badge num-tab">+11°C</span>
+              </div>
+              <div class="city-cond"><i class="fa-solid fa-cloud-rain"></i><span>Yomg'ir</span></div>
+              <div class="city-meta">
+                <span><i class="fa-solid fa-droplet"></i> <span class="num-tab">78%</span></span>
+                <span><i class="fa-solid fa-wind"></i> <span class="num-tab">11 km/s</span></span>
+              </div>
+              <div class="city-actions">
+                <a href="#oyna-6" class="btn btn-ghost btn-sm">Batafsil</a>
+                <button type="button" class="btn btn-primary btn-sm" data-name="Farg'ona" onclick="addCity(this)">Tanlanganlarga qo'shish</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="city-card glass-card" data-type="qor">
+            <div class="media-frame city-frame">
+              <img src="imgs/shahar07.jpg" alt="rasm" loading="lazy" onerror="this.remove()">
+            </div>
+            <div class="city-body">
+              <div class="city-top">
+                <h3>Nukus</h3>
+                <span class="temp-badge num-tab">-2°C</span>
+              </div>
+              <div class="city-cond"><i class="fa-solid fa-snowflake"></i><span>Qor</span></div>
+              <div class="city-meta">
+                <span><i class="fa-solid fa-droplet"></i> <span class="num-tab">82%</span></span>
+                <span><i class="fa-solid fa-wind"></i> <span class="num-tab">21 km/s</span></span>
+              </div>
+              <div class="city-actions">
+                <a href="#oyna-7" class="btn btn-ghost btn-sm">Batafsil</a>
+                <button type="button" class="btn btn-primary btn-sm" data-name="Nukus" onclick="addCity(this)">Tanlanganlarga qo'shish</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="city-card glass-card" data-type="yomgir">
+            <div class="media-frame city-frame">
+              <img src="imgs/shahar08.jpg" alt="rasm" loading="lazy" onerror="this.remove()">
+            </div>
+            <div class="city-body">
+              <div class="city-top">
+                <h3>Termiz</h3>
+                <span class="temp-badge num-tab">+15°C</span>
+              </div>
+              <div class="city-cond"><i class="fa-solid fa-cloud-rain"></i><span>Yomg'ir</span></div>
+              <div class="city-meta">
+                <span><i class="fa-solid fa-droplet"></i> <span class="num-tab">72%</span></span>
+                <span><i class="fa-solid fa-wind"></i> <span class="num-tab">16 km/s</span></span>
+              </div>
+              <div class="city-actions">
+                <a href="#oyna-8" class="btn btn-ghost btn-sm">Batafsil</a>
+                <button type="button" class="btn btn-primary btn-sm" data-name="Termiz" onclick="addCity(this)">Tanlanganlarga qo'shish</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="s03" class="section forecast-section">
+      <div class="container">
+        <div class="section-head">
+          <span class="pill">03 / Haftalik prognoz</span>
+          <h2 class="section-title">Yetti kunlik <span class="grad-word">atmosfera</span> <span class="outline-word">jadvali</span></h2>
+          <p class="section-desc">Kunduzgi va kechki harorat o'zgarishi, yog'ingarchilik ehtimoli hamda shamol tezligi.</p>
+        </div>
+
+        <div class="table-wrap glass-card">
+          <table class="forecast-table">
+            <thead>
+              <tr>
+                <th>Kun</th>
+                <th>Harorat (Kecha / Kunduz)</th>
+                <th>Holat</th>
+                <th>Yog'in ehtimoli</th>
+                <th>Shamol</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Dushanba</td>
+                <td class="num-tab">+7°C / +18°C</td>
+                <td><i class="fa-solid fa-sun"></i> Quyoshli</td>
+                <td class="num-tab">10%</td>
+                <td class="num-tab">12 km/s</td>
+              </tr>
+              <tr>
+                <td>Seshanba</td>
+                <td class="num-tab">+8°C / +17°C</td>
+                <td><i class="fa-solid fa-cloud"></i> Bulutli</td>
+                <td class="num-tab">20%</td>
+                <td class="num-tab">14 km/s</td>
+              </tr>
+              <tr>
+                <td>Chorshanba</td>
+                <td class="num-tab">+5°C / +13°C</td>
+                <td><i class="fa-solid fa-cloud-rain"></i> Yomg'ir</td>
+                <td class="num-tab">75%</td>
+                <td class="num-tab">19 km/s</td>
+              </tr>
+              <tr>
+                <td>Payshanba</td>
+                <td class="num-tab">+4°C / +12°C</td>
+                <td><i class="fa-solid fa-cloud-rain"></i> Yomg'ir</td>
+                <td class="num-tab">60%</td>
+                <td class="num-tab">16 km/s</td>
+              </tr>
+              <tr>
+                <td>Juma</td>
+                <td class="num-tab">+3°C / +14°C</td>
+                <td><i class="fa-solid fa-cloud"></i> Bulutli</td>
+                <td class="num-tab">25%</td>
+                <td class="num-tab">11 km/s</td>
+              </tr>
+              <tr>
+                <td>Shanba</td>
+                <td class="num-tab">+6°C / +16°C</td>
+                <td><i class="fa-solid fa-sun"></i> Quyoshli</td>
+                <td class="num-tab">10%</td>
+                <td class="num-tab">9 km/s</td>
+              </tr>
+              <tr>
+                <td>Yakshanba</td>
+                <td class="num-tab">+1°C / +9°C</td>
+                <td><i class="fa-solid fa-snowflake"></i> Qor</td>
+                <td class="num-tab">65%</td>
+                <td class="num-tab">22 km/s</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="s04" class="section why-section">
+      <div class="container">
+        <div class="section-head">
+          <span class="pill">04 / Nima uchun biz</span>
+          <h2 class="section-title">Sinoptik <span class="grad-word">aniqlik</span> va <span class="outline-word">tezlik</span></h2>
+          <p class="section-desc">Yuqori qatlam bosim maydonlari va mahalliy stansiyalar ko'rsatkichlari bir tizimda.</p>
+        </div>
+
+        <div class="bento-grid">
+          <div class="bento-card bento-a glass-card">
+            <span class="bento-big-num num-tab">1016</span>
+            <h3>Izobar bosim tahlili</h3>
+            <p>Atmosfera frontlari, siklon va antitsiklon markazlari har chorak soatda yangilanib, harorat keskin o'zgarishlarini oldindan ko'rsatadi.</p>
+            <div class="bento-chips">
+              <span class="chip">Bosim gPa</span>
+              <span class="chip">Bulut balandligi</span>
+              <span class="chip">Shamol vektori</span>
+            </div>
+          </div>
+
+          <div class="bento-card bento-b glass-card">
+            <i class="fa-solid fa-satellite-dish bento-icon"></i>
+            <h3>Orbital kuzatuv</h3>
+            <p>Yuqori qatlam bulut harakati va namlik oqimlari uzluksiz qayd etiladi.</p>
+          </div>
+
+          <div class="bento-card bento-c glass-card">
+            <i class="fa-solid fa-bolt bento-icon"></i>
+            <h3>Tezkor signallar</h3>
+            <p>Keskin sovish va shamol kuchayishi haqida qisqa xabarnomalar shakllanadi.</p>
+          </div>
+
+          <div class="bento-card bento-d glass-card">
+            <i class="fa-solid fa-location-crosshairs bento-icon"></i>
+            <h3>Nuqtaviy bog'lam</h3>
+            <p>Har bir shahar bo'yicha alohida harorat, namlik va bosim qiymatlari ajratiladi.</p>
+          </div>
+
+          <div class="bento-card bento-e glass-card">
+            <i class="fa-solid fa-chart-line bento-icon"></i>
+            <h3>Haftalik dinamika</h3>
+            <p>Kunduzgi va kechki farqlar jadval ko'rinishida aniq solishtiriladi.</p>
+          </div>
+
+          <div class="bento-card bento-f glass-card">
+            <div class="bento-stat">
+              <strong class="num-tab">8 ta</strong>
+              <span>Kuzatuv shahri</span>
+            </div>
+            <div class="bento-stat">
+              <strong class="num-tab">7 kun</strong>
+              <span>Uzliksiz prognoz</span>
+            </div>
+            <div class="bento-stat">
+              <strong class="num-tab">24/7</strong>
+              <span>Atmosfera monitoringi</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="s05" class="section process-section">
+      <div class="container">
+        <div class="section-head">
+          <span class="pill">05 / Jarayon</span>
+          <h2 class="section-title">Ma'lumotdan <span class="grad-word">natija</span> <span class="outline-word">sari</span></h2>
+          <p class="section-desc">Har bir ob-havo xabari besh bosqichli tekshiruv va hisob-kitobdan o'tadi.</p>
+        </div>
+
+        <div class="zigzag">
+          <div class="zz-row left">
+            <div class="zz-card glass-card">
+              <span class="zz-step num-tab">01</span>
+              <i class="fa-solid fa-satellite zz-icon"></i>
+              <h3>Sun'iy yo'ldosh ma'lumoti olindi</h3>
+              <p>Orbital sensorlar va yerusti stansiyalardan bulut qatlami hamda bosim qiymatlari qabul qilindi.</p>
+            </div>
+          </div>
+
+          <div class="zz-curve curve-right"></div>
+
+          <div class="zz-row right">
+            <div class="zz-card glass-card">
+              <span class="zz-step num-tab">02</span>
+              <i class="fa-solid fa-microchip zz-icon"></i>
+              <h3>Ma'lumot tahlil qilinmoqda</h3>
+              <p>Izobar chiziqlar, namlik darajasi va shamol tezligi bo'yicha matematik model ishlamoqda.</p>
+            </div>
+          </div>
+
+          <div class="zz-curve curve-left"></div>
+
+          <div class="zz-row left">
+            <div class="zz-card glass-card">
+              <span class="zz-step num-tab">03</span>
+              <i class="fa-solid fa-clipboard-check zz-icon"></i>
+              <h3>Prognoz tuzildi</h3>
+              <p>Shaharlar kesimida kunduzgi, kechki va haftalik ko'rsatkichlar tayyor holga keltirildi.</p>
+            </div>
+          </div>
+
+          <div class="zz-curve curve-right"></div>
+
+          <div class="zz-row right">
+            <div class="zz-card glass-card">
+              <span class="zz-step num-tab">04</span>
+              <i class="fa-solid fa-paper-plane zz-icon"></i>
+              <h3>Ogohlantirish yuborilmoqda</h3>
+              <p>Tanlangan vaqt va shahar asosida ogohlantirish xabari jo'natish navbatiga qo'yildi.</p>
+            </div>
+          </div>
+
+          <div class="zz-curve curve-left"></div>
+
+          <div class="zz-row left">
+            <div class="zz-card glass-card">
+              <span class="zz-step num-tab">05</span>
+              <i class="fa-solid fa-circle-check zz-icon"></i>
+              <h3>Siz xabardor bo'ldingiz</h3>
+              <p>Dolzarb ob-havo holati va o'zgarishlar haqida aniq ma'lumot sizga yetkazildi.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="s06" class="section sub-section">
+      <div class="container">
+        <div class="section-head">
+          <span class="pill">06 / Ogohlantirish obunasi</span>
+          <h2 class="section-title">Kunlik <span class="grad-word">ogohlantirish</span> <span class="outline-word">sozlamasi</span></h2>
+          <p class="section-desc">Shahringiz va qulay vaqtni belgilang, asosiy o'zgarishlardan vaqtida xabardor bo'ling.</p>
+        </div>
+
+        <div class="sub-layout">
+          <form class="sub-form glass-card" onsubmit="showMessage('Obuna rasmiylashtirildi', 'success'); this.reset(); return false;">
+            <div class="field">
+              <label for="subName">Ism</label>
+              <input id="subName" type="text" required placeholder="Ismingizni kiriting">
+            </div>
+            <div class="field">
+              <label for="subEmail">Email</label>
+              <input id="subEmail" type="email" required placeholder="nom@manzil.uz">
+            </div>
+            <div class="field">
+              <label for="subCity">Shahar</label>
+              <select id="subCity" required>
+                <option value="Toshkent">Toshkent</option>
+                <option value="Samarqand">Samarqand</option>
+                <option value="Buxoro">Buxoro</option>
+                <option value="Xiva">Xiva</option>
+                <option value="Namangan">Namangan</option>
+                <option value="Farg'ona">Farg'ona</option>
+                <option value="Nukus">Nukus</option>
+                <option value="Termiz">Termiz</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="subTime">Kunlik xabar vaqti</label>
+              <input id="subTime" type="time" required>
+            </div>
+            <label class="check-row">
+              <input type="checkbox" required>
+              <span>Kunlik ob-havo ogohlantirishlarini olishga roziman</span>
+            </label>
+            <button type="submit" class="btn btn-primary">Obuna bo'lish</button>
+          </form>
+
+          <div class="sub-perks">
+            <div class="perk-card glass-card">
+              <i class="fa-solid fa-bell perk-icon"></i>
+              <h3>Aniq vaqt</h3>
+              <p>Xabarnoma siz belgilagan aniq soatda yuboriladi.</p>
+            </div>
+            <div class="perk-card glass-card">
+              <i class="fa-solid fa-location-crosshairs perk-icon"></i>
+              <h3>Bitta shahar fokus</h3>
+              <p>Faqat tanlangan hudud bo'yicha kerakli ma'lumot beriladi.</p>
+            </div>
+            <div class="perk-card glass-card">
+              <i class="fa-solid fa-bolt perk-icon"></i>
+              <h3>Keskin o'zgarishlar</h3>
+              <p>Yog'in, qor yoki kuchli shamol haqida qisqa signal.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="s07" class="section reviews-section">
+      <div class="container">
+        <div class="section-head">
+          <span class="pill">07 / Mijozlar fikri</span>
+          <h2 class="section-title">Foydalanuvchilar <span class="grad-word">tajribasi</span> va <span class="outline-word">bahosi</span></h2>
+          <p class="section-desc">Kundalik safar va ishlarni rejalashtirishda prognozlardan foydalanuvchilar fikri.</p>
+        </div>
+      </div>
+
+      <div class="tape-mask">
+        <div class="tape-track">
+          <div class="review-card glass-card">
+            <div class="review-head">
+              <span class="avatar-wrap"><img class="avatar" src="imgs/odam01.jpg" alt="rasm" loading="lazy" onerror="this.remove()"></span>
+              <div>
+                <h3>Jasur Karimov</h3>
+                <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+              </div>
+            </div>
+            <p>Ertalabki yo'lga chiqishdan oldin shamol va harorat ko'rsatkichlarini ko'rish juda qulay.</p>
+          </div>
+
+          <div class="review-card glass-card">
+            <div class="review-head">
+              <span class="avatar-wrap"><img class="avatar" src="imgs/odam02.jpg" alt="rasm" loading="lazy" onerror="this.remove()"></span>
+              <div>
+                <h3>Madina Rustamova</h3>
+                <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+              </div>
+            </div>
+            <p>Haftalik jadvalda kecha va kunduz harorati yonma-yon turishi haftani rejalashtirishni osonlashtiradi.</p>
+          </div>
+
+          <div class="review-card glass-card">
+            <div class="review-head">
+              <span class="avatar-wrap"><img class="avatar" src="imgs/odam03.jpg" alt="rasm" loading="lazy" onerror="this.remove()"></span>
+              <div>
+                <h3>Bobur Alimov</h3>
+                <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+              </div>
+            </div>
+            <p>Shaharlar bo'yicha filtr tez ishlaydi, ortiqcha sahifalarsiz asosiy ko'rsatkichlar darhol ko'rinadi.</p>
+          </div>
+
+          <div class="review-card glass-card">
+            <div class="review-head">
+              <span class="avatar-wrap"><img class="avatar" src="imgs/odam04.jpg" alt="rasm" loading="lazy" onerror="this.remove()"></span>
+              <div>
+                <h3>Nilufar Sobirova</h3>
+                <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+              </div>
+            </div>
+            <p>Kunlik ogohlantirish vaqtini sozlash oddiy, yog'ingarchilik haqida oldindan xabar beradi.</p>
+          </div>
+
+          <div class="review-card glass-card">
+            <div class="review-head">
+              <span class="avatar-wrap"><img class="avatar" src="imgs/odam01.jpg" alt="rasm" loading="lazy" onerror="this.remove()"></span>
+              <div>
+                <h3>Jasur Karimov</h3>
+                <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+              </div>
+            </div>
+            <p>Ertalabki yo'lga chiqishdan oldin shamol va harorat ko'rsatkichlarini ko'rish juda qulay.</p>
+          </div>
+
+          <div class="review-card glass-card">
+            <div class="review-head">
+              <span class="avatar-wrap"><img class="avatar" src="imgs/odam02.jpg" alt="rasm" loading="lazy" onerror="this.remove()"></span>
+              <div>
+                <h3>Madina Rustamova</h3>
+                <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+              </div>
+            </div>
+            <p>Haftalik jadvalda kecha va kunduz harorati yonma-yon turishi haftani rejalashtirishni osonlashtiradi.</p>
+          </div>
+
+          <div class="review-card glass-card">
+            <div class="review-head">
+              <span class="avatar-wrap"><img class="avatar" src="imgs/odam03.jpg" alt="rasm" loading="lazy" onerror="this.remove()"></span>
+              <div>
+                <h3>Bobur Alimov</h3>
+                <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+              </div>
+            </div>
+            <p>Shaharlar bo'yicha filtr tez ishlaydi, ortiqcha sahifalarsiz asosiy ko'rsatkichlar darhol ko'rinadi.</p>
+          </div>
+
+          <div class="review-card glass-card">
+            <div class="review-head">
+              <span class="avatar-wrap"><img class="avatar" src="imgs/odam04.jpg" alt="rasm" loading="lazy" onerror="this.remove()"></span>
+              <div>
+                <h3>Nilufar Sobirova</h3>
+                <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+              </div>
+            </div>
+            <p>Kunlik ogohlantirish vaqtini sozlash oddiy, yog'ingarchilik haqida oldindan xabar beradi.</p>
+          </div>
+
+          <div class="review-card glass-card">
+            <div class="review-head">
+              <span class="avatar-wrap"><img class="avatar" src="imgs/odam01.jpg" alt="rasm" loading="lazy" onerror="this.remove()"></span>
+              <div>
+                <h3>Jasur Karimov</h3>
+                <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+              </div>
+            </div>
+            <p>Ertalabki yo'lga chiqishdan oldin shamol va harorat ko'rsatkichlarini ko'rish juda qulay.</p>
+          </div>
+
+          <div class="review-card glass-card">
+            <div class="review-head">
+              <span class="avatar-wrap"><img class="avatar" src="imgs/odam02.jpg" alt="rasm" loading="lazy" onerror="this.remove()"></span>
+              <div>
+                <h3>Madina Rustamova</h3>
+                <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+              </div>
+            </div>
+            <p>Haftalik jadvalda kecha va kunduz harorati yonma-yon turishi haftani rejalashtirishni osonlashtiradi.</p>
+          </div>
+
+          <div class="review-card glass-card">
+            <div class="review-head">
+              <span class="avatar-wrap"><img class="avatar" src="imgs/odam03.jpg" alt="rasm" loading="lazy" onerror="this.remove()"></span>
+              <div>
+                <h3>Bobur Alimov</h3>
+                <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+              </div>
+            </div>
+            <p>Shaharlar bo'yicha filtr tez ishlaydi, ortiqcha sahifalarsiz asosiy ko'rsatkichlar darhol ko'rinadi.</p>
+          </div>
+
+          <div class="review-card glass-card">
+            <div class="review-head">
+              <span class="avatar-wrap"><img class="avatar" src="imgs/odam04.jpg" alt="rasm" loading="lazy" onerror="this.remove()"></span>
+              <div>
+                <h3>Nilufar Sobirova</h3>
+                <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+              </div>
+            </div>
+            <p>Kunlik ogohlantirish vaqtini sozlash oddiy, yog'ingarchilik haqida oldindan xabar beradi.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="s08" class="section contact-faq-section">
+      <div class="container">
+        <div class="section-head">
+          <span class="pill">08 / Aloqa va savollar</span>
+          <h2 class="section-title">Bog'lanish <span class="grad-word">markazi</span> va <span class="outline-word">javoblar</span></h2>
+          <p class="section-desc">Stansiya ma'lumotlari, manzil va ko'p beriladigan savollarga javoblar.</p>
+        </div>
+
+        <div class="cf-grid">
+          <div class="contact-col">
+            <div class="contact-card glass-card">
+              <i class="fa-solid fa-phone"></i>
+              <div>
+                <h3>Telefon</h3>
+                <p class="num-tab">+998 71 200 45 18</p>
+              </div>
+            </div>
+            <div class="contact-card glass-card">
+              <i class="fa-solid fa-envelope"></i>
+              <div>
+                <h3>Email</h3>
+                <p>aloqa@izobar.uz</p>
+              </div>
+            </div>
+            <div class="contact-card glass-card">
+              <i class="fa-solid fa-location-dot"></i>
+              <div>
+                <h3>Manzil</h3>
+                <p>Toshkent shahri, Amir Temur shoh ko'chasi, 108</p>
+              </div>
+            </div>
+            <div class="contact-card glass-card">
+              <i class="fa-solid fa-clock"></i>
+              <div>
+                <h3>Ish vaqti</h3>
+                <p>Har kuni, 08:00 - 22:00</p>
+              </div>
+            </div>
+            <a href="https://www.google.com/maps/search/?api=1&query=Toshkent+Amir+Temur+shoh+kochasi+108" target="_blank" rel="noopener" class="btn btn-ghost map-link">
+              <i class="fa-solid fa-location-dot"></i>
+              <span>Google Maps da ochish</span>
+            </a>
+          </div>
+
+          <div class="faq-col">
+            <details name="faq" class="faq-item glass-card">
+              <summary>
+                <span>Prognoz ma'lumotlari qanchalik tez yangilanadi?</span>
+                <i class="fa-solid fa-chevron-down"></i>
+              </summary>
+              <div class="faq-body">
+                <p>Shaharlar bo'yicha asosiy atmosfera ko'rsatkichlari muntazam yangilanib boradi va yangi ma'lumotlar kelishi bilan jadval hamda kartalarda aks etadi.</p>
+              </div>
+            </details>
+
+            <details name="faq" class="faq-item glass-card">
+              <summary>
+                <span>Shahar filtrlari qanday ishlaydi?</span>
+                <i class="fa-solid fa-chevron-down"></i>
+              </summary>
+              <div class="faq-body">
+                <p>Tepadagi tugmalar orqali barcha shaharlarni ko'rish yoki ularni quyoshli, bulutli, yomg'ir va qor holatlariga ko'ra saralash mumkin.</p>
+              </div>
+            </details>
+
+            <details name="faq" class="faq-item glass-card">
+              <summary>
+                <span>Tanlangan shaharlar ro'yxatiga nechta shahar qo'shsa bo'ladi?</span>
+                <i class="fa-solid fa-chevron-down"></i>
+              </summary>
+              <div class="faq-body">
+                <p>Istalgan shahardagi qo'shish tugmasi bosilganda hisoblagich ortadi va o'ng panelda tanlangan shaharlar soni ko'rsatiladi.</p>
+              </div>
+            </details>
+
+            <details name="faq" class="faq-item glass-card">
+              <summary>
+                <span>Kunlik ogohlantirish vaqtini o'zgartirish mumkinmi?</span>
+                <i class="fa-solid fa-chevron-down"></i>
+              </summary>
+              <div class="faq-body">
+                <p>Ha, obuna formasidagi vaqt maydonida o'zingizga qulay soatni tanlab, shahar va email manzili bilan birga yuborishingiz mumkin.</p>
+              </div>
+            </details>
+
+            <details name="faq" class="faq-item glass-card">
+              <summary>
+                <span>Haftalik jadvalda qanday ko'rsatkichlar berilgan?</span>
+                <i class="fa-solid fa-chevron-down"></i>
+              </summary>
+              <div class="faq-body">
+                <p>Jadvalda haftaning har bir kuni uchun kechki va kunduzgi harorat, ob-havo holati, yog'in ehtimoli hamda shamol tezligi keltirilgan.</p>
+              </div>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="oyna-1" class="modal">
+    <a href="#" class="modal-backdrop"></a>
+    <div class="modal-box glass-card">
+      <a href="#" class="modal-close"><i class="fa-solid fa-xmark"></i></a>
+      <div class="media-frame modal-frame">
+        <img src="imgs/shahar01.jpg" alt="rasm" loading="lazy" onerror="this.remove()">
+      </div>
+      <div class="modal-content">
+        <h3>Toshkent</h3>
+        <p class="modal-temp num-tab">+18°C</p>
+        <p class="modal-desc">Namlik: 48%, Shamol: 12 km/s, Bosim: 1018 gPa. Ochiq osmon ostida sokin havo oqimi kuzatiladi.</p>
+        <button type="button" class="btn btn-primary" data-name="Toshkent" onclick="addCity(this)">Tanlanganlarga qo'shish</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="oyna-2" class="modal">
+    <a href="#" class="modal-backdrop"></a>
+    <div class="modal-box glass-card">
+      <a href="#" class="modal-close"><i class="fa-solid fa-xmark"></i></a>
+      <div class="media-frame modal-frame">
+        <img src="imgs/shahar02.jpg" alt="rasm" loading="lazy" onerror="this.remove()">
+      </div>
+      <div class="modal-content">
+        <h3>Samarqand</h3>
+        <p class="modal-temp num-tab">+16°C</p>
+        <p class="modal-desc">Namlik: 42%, Shamol: 10 km/s, Bosim: 1017 gPa. Kunduzi quyoshli va mo'tadil harorat saqlanadi.</p>
+        <button type="button" class="btn btn-primary" data-name="Samarqand" onclick="addCity(this)">Tanlanganlarga qo'shish</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="oyna-3" class="modal">
+    <a href="#" class="modal-backdrop"></a>
+    <div class="modal-box glass-card">
+      <a href="#" class="modal-close"><i class="fa-solid fa-xmark"></i></a>
+      <div class="media-frame modal-frame">
+        <img src="imgs/shahar03.jpg" alt="rasm" loading="lazy" onerror="this.remove()">
+      </div>
+      <div class="modal-content">
+        <h3>Buxoro</h3>
+        <p class="modal-temp num-tab">+19°C</p>
+        <p class="modal-desc">Namlik: 36%, Shamol: 15 km/s, Bosim: 1016 gPa. Quruq havo massasi va yengil shamol ustunlik qiladi.</p>
+        <button type="button" class="btn btn-primary" data-name="Buxoro" onclick="addCity(this)">Tanlanganlarga qo'shish</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="oyna-4" class="modal">
+    <a href="#" class="modal-backdrop"></a>
+    <div class="modal-box glass-card">
+      <a href="#" class="modal-close"><i class="fa-solid fa-xmark"></i></a>
+      <div class="media-frame modal-frame">
+        <img src="imgs/shahar04.jpg" alt="rasm" loading="lazy" onerror="this.remove()">
+      </div>
+      <div class="modal-content">
+        <h3>Xiva</h3>
+        <p class="modal-temp num-tab">+14°C</p>
+        <p class="modal-desc">Namlik: 55%, Shamol: 17 km/s, Bosim: 1015 gPa. O'rta qatlam bulutlar va o'rtacha shamol kuzatiladi.</p>
+        <button type="button" class="btn btn-primary" data-name="Xiva" onclick="addCity(this)">Tanlanganlarga qo'shish</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="oyna-5" class="modal">
+    <a href="#" class="modal-backdrop"></a>
+    <div class="modal-box glass-card">
+      <a href="#" class="modal-close"><i class="fa-solid fa-xmark"></i></a>
+      <div class="media-frame modal-frame">
+        <img src="imgs/shahar05.jpg" alt="rasm" loading="lazy" onerror="this.remove()">
+      </div>
+      <div class="modal-content">
+        <h3>Namangan</h3>
+        <p class="modal-temp num-tab">+13°C</p>
+        <p class="modal-desc">Namlik: 61%, Shamol: 9 km/s, Bosim: 1019 gPa. Vodiy bo'ylab bulutli va salqin oqimlar seziladi.</p>
+        <button type="button" class="btn btn-primary" data-name="Namangan" onclick="addCity(this)">Tanlanganlarga qo'shish</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="oyna-6" class="modal">
+    <a href="#" class="modal-backdrop"></a>
+    <div class="modal-box glass-card">
+      <a href="#" class="modal-close"><i class="fa-solid fa-xmark"></i></a>
+      <div class="media-frame modal-frame">
+        <img src="imgs/shahar06.jpg" alt="rasm" loading="lazy" onerror="this.remove()">
+      </div>
+      <div class="modal-content">
+        <h3>Farg'ona</h3>
+        <p class="modal-temp num-tab">+11°C</p>
+        <p class="modal-desc">Namlik: 78%, Shamol: 11 km/s, Bosim: 1014 gPa. Vaqti-vaqti bilan yomg'ir va yuqori namlik qayd etiladi.</p>
+        <button type="button" class="btn btn-primary" data-name="Farg'ona" onclick="addCity(this)">Tanlanganlarga qo'shish</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="oyna-7" class="modal">
+    <a href="#" class="modal-backdrop"></a>
+    <div class="modal-box glass-card">
+      <a href="#" class="modal-close"><i class="fa-solid fa-xmark"></i></a>
+      <div class="media-frame modal-frame">
+        <img src="imgs/shahar07.jpg" alt="rasm" loading="lazy" onerror="this.remove()">
+      </div>
+      <div class="modal-content">
+        <h3>Nukus</h3>
+        <p class="modal-temp num-tab">-2°C</p>
+        <p class="modal-desc">Namlik: 82%, Shamol: 21 km/s, Bosim: 1022 gPa. Sovuq havo massasi, qor yog'ishi va kuchli shamol kutiladi.</p>
+        <button type="button" class="btn btn-primary" data-name="Nukus" onclick="addCity(this)">Tanlanganlarga qo'shish</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="oyna-8" class="modal">
+    <a href="#" class="modal-backdrop"></a>
+    <div class="modal-box glass-card">
+      <a href="#" class="modal-close"><i class="fa-solid fa-xmark"></i></a>
+      <div class="media-frame modal-frame">
+        <img src="imgs/shahar08.jpg" alt="rasm" loading="lazy" onerror="this.remove()">
+      </div>
+      <div class="modal-content">
+        <h3>Termiz</h3>
+        <p class="modal-temp num-tab">+15°C</p>
+        <p class="modal-desc">Namlik: 72%, Shamol: 16 km/s, Bosim: 1013 gPa. Bulutli osmon fonida qisqa muddatli yomg'ir ehtimoli bor.</p>
+        <button type="button" class="btn btn-primary" data-name="Termiz" onclick="addCity(this)">Tanlanganlarga qo'shish</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-cols">
+        <div class="footer-col">
+          <a href="#s01" class="logo">
+            <i class="fa-solid fa-cloud-sun"></i>
+            <span>Izobar</span>
+          </a>
+          <p class="footer-about">Bulutlar qatlami va izobarlar asosida shaharlar ob-havosi, haftalik prognoz va ogohlantirish obunasi.</p>
+          <div class="socials">
+            <a href="#s08" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#s08" aria-label="Telegram"><i class="fa-brands fa-telegram"></i></a>
+            <a href="#s08" aria-label="Facebook"><i class="fa-brands fa-facebook"></i></a>
+            <a href="#s08" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h3>Navigatsiya</h3>
+          <ul class="footer-links">
+            <li><a href="#s01">Asosiy</a></li>
+            <li><a href="#s02">Shaharlar</a></li>
+            <li><a href="#s03">Haftalik prognoz</a></li>
+            <li><a href="#s04">Nima uchun biz</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Yordam</h3>
+          <ul class="footer-links">
+            <li><a href="#s05">Jarayon</a></li>
+            <li><a href="#s06">Ogohlantirish obunasi</a></li>
+            <li><a href="#s07">Mijozlar fikri</a></li>
+            <li><a href="#s08">Savollar</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Aloqa</h3>
+          <ul class="footer-links">
+            <li class="num-tab">+998 71 200 45 18</li>
+            <li>aloqa@izobar.uz</li>
+            <li>Toshkent shahri, Amir Temur shoh ko'chasi, 108</li>
+            <li>08:00 - 22:00</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>Izobar. Barcha huquqlar himoyalangan.</p>
+      </div>
+    </div>
+  </footer>
+
+  <div id="notes" class="notes"></div>
+
+  <script src="main.js"></script>
+</body>
+</html>
